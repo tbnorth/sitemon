@@ -97,7 +97,7 @@ async def main() -> None:
     emit(TEMPLATETOP % {"updated": time.asctime()})
     conf = yaml.safe_load(Path(sys.argv[1]).open())
     tasks = []  # asyncio keeps weakrefs only, ruff says
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(verify=False) as client:
         for site_id, site in conf["sites"].items():
             tasks.append(
                 asyncio.create_task(
